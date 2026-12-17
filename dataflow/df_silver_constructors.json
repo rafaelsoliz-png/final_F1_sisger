@@ -47,7 +47,7 @@
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> source1",
 				"source1 derive(constructorId = toInteger(constructorId),",
-				"          name = ERROR_FUNCTION(''),",
+				"          name = trim(name),",
 				"          nationality = iif(isNull(nationality) || trim(nationality) == '' || trim(nationality) == '\\\\N', 'Unknown', trim(nationality))) ~> derivedColumn1",
 				"derivedColumn1 filter(!isNull(constructorId)) ~> filter1",
 				"filter1 sink(allowSchemaDrift: true,",
