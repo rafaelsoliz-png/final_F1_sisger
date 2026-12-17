@@ -6,11 +6,87 @@
 		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
-			"sources": [],
-			"sinks": [],
-			"transformations": [],
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_sql_drivers",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_drivers",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "aggregate1"
+				},
+				{
+					"name": "derivedColumn3"
+				}
+			],
 			"scriptLines": [
-				""
+				"source(output(",
+				"          driverId as string,",
+				"          driverRef as string,",
+				"          number as string,",
+				"          code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          dob as string,",
+				"          nationality as string,",
+				"          url as string,",
+				"          {_source_file} as string,",
+				"          {_ingested_at} as timestamp",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> source1",
+				"source1 derive(forename = trim(forename),",
+				"          surname = trim(surname),",
+				"          nationality = trim(nationality),",
+				"          code = iif(isNull(code) || !regexMatch(code, '^[A-Za-z]{3}$'), toString(null()), upper(code))) ~> derivedColumn1",
+				"derivedColumn1 derive(driverId = toInteger(driverId),",
+				"          number = iif(isNull(number) || !regexMatch(number, '^[0-9]+$'), toShort(null()), toShort(number)),",
+				"          dob = iif(isNull(dob) || !regexMatch(dob, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'), toDate(null()), toDate(dob))) ~> derivedColumn2",
+				"derivedColumn2 aggregate(groupBy(driverId),",
+				"     each(match(name!='driverId'), $$ = first($$))) ~> aggregate1",
+				"aggregate1 derive(full_name = trim(coalesce(forename, '')) + ' ' + trim(coalesce(surname, ''))) ~> derivedColumn3",
+				"derivedColumn3 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          driver_id as integer,",
+				"          driver_ref as string,",
+				"          permanent_number as integer,",
+				"          driver_code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          full_name as string,",
+				"          dob as date,",
+				"          nationality as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
 			]
 		}
 	}
