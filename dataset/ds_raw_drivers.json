@@ -6,7 +6,7 @@
 			"type": "LinkedServiceReference"
 		},
 		"folder": {
-			"name": "RAW"
+			"name": "BRONZE/RAW"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
