@@ -1,0 +1,101 @@
+{
+	"name": "ds_sql_results",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sql_f1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "resultId",
+				"type": "varchar"
+			},
+			{
+				"name": "raceId",
+				"type": "varchar"
+			},
+			{
+				"name": "driverId",
+				"type": "varchar"
+			},
+			{
+				"name": "constructorId",
+				"type": "varchar"
+			},
+			{
+				"name": "number",
+				"type": "varchar"
+			},
+			{
+				"name": "grid",
+				"type": "varchar"
+			},
+			{
+				"name": "position",
+				"type": "varchar"
+			},
+			{
+				"name": "positionText",
+				"type": "varchar"
+			},
+			{
+				"name": "positionOrder",
+				"type": "varchar"
+			},
+			{
+				"name": "points",
+				"type": "varchar"
+			},
+			{
+				"name": "laps",
+				"type": "varchar"
+			},
+			{
+				"name": "time",
+				"type": "varchar"
+			},
+			{
+				"name": "milliseconds",
+				"type": "varchar"
+			},
+			{
+				"name": "fastestLap",
+				"type": "varchar"
+			},
+			{
+				"name": "rank",
+				"type": "varchar"
+			},
+			{
+				"name": "fastestLapTime",
+				"type": "varchar"
+			},
+			{
+				"name": "fastestLapSpeed",
+				"type": "varchar"
+			},
+			{
+				"name": "statusId",
+				"type": "varchar"
+			},
+			{
+				"name": "_source_file",
+				"type": "varchar"
+			},
+			{
+				"name": "_ingested_at",
+				"type": "datetime2",
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "results"
+		}
+	}
+}
