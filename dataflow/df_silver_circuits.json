@@ -61,7 +61,7 @@
 				"          alt = iif(isNull(alt) || alt == '' || upper(alt) == 'N/A', toInteger(null()), toInteger(alt))) ~> derivedColumn1",
 				"derivedColumn1 aggregate(groupBy(circuitId),",
 				"     each(match(name!='circuitId'), $$ = first($$))) ~> aggregate1",
-				"aggregate1 filter(isNull(circuitId) && !isNull(circuitRef) && trim(circuitRef) != '') ~> filter1",
+				"aggregate1 filter(!isNull(circuitId) && !isNull(circuitRef)) ~> filter1",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
