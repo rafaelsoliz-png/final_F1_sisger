@@ -1,0 +1,11 @@
+{
+	"name": "adf-ucb-f1-us-62600975",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralus"
+}
