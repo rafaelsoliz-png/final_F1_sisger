@@ -81,7 +81,15 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          race_id = raceId,",
+				"          driver_id = driverId,",
+				"          stop_number = stop,",
+				"          lap_number = milliseconds,",
+				"          duration_ms = milliseconds,",
+				"          duration_sec = duration",
+				"     )) ~> sink1"
 			]
 		}
 	}

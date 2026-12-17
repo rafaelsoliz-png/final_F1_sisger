@@ -81,7 +81,17 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          circuit_id = circuitId,",
+				"          circuit_ref = circuitRef,",
+				"          circuit_name = name,",
+				"          location,",
+				"          country,",
+				"          latitude = lat,",
+				"          longitude = lng,",
+				"          altitude_m = alt",
+				"     )) ~> sink1"
 			]
 		}
 	}

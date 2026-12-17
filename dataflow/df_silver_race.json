@@ -6,11 +6,114 @@
 		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
-			"sources": [],
-			"sinks": [],
-			"transformations": [],
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_sql_races",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_races",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
+				},
+				{
+					"name": "filter1"
+				}
+			],
 			"scriptLines": [
-				""
+				"source(output(",
+				"          raceId as string,",
+				"          year as string,",
+				"          round as string,",
+				"          circuitId as string,",
+				"          name as string,",
+				"          date as string,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as string,",
+				"          fp1_time as string,",
+				"          fp2_date as string,",
+				"          fp2_time as string,",
+				"          fp3_date as string,",
+				"          fp3_time as string,",
+				"          quali_date as string,",
+				"          quali_time as string,",
+				"          sprint_date as string,",
+				"          sprint_time as string,",
+				"          {_source_file} as string,",
+				"          {_ingested_at} as timestamp",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> source1",
+				"source1 derive(raceId = toInteger(raceId),",
+				"          year = toShort(year),",
+				"          round = toShort(round),",
+				"          circuitId = toInteger(circuitId),",
+				"          name = trim(name)) ~> derivedColumn1",
+				"derivedColumn1 derive(date = toDate(date)) ~> derivedColumn2",
+				"derivedColumn2 derive(fp1_date = iif(isNull(fp1_date) || !regexMatch(toString(fp1_date), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'), toDate(null()), toDate(toString(fp1_date), 'yyyy-MM-dd')),",
+				"          fp2_date = iif(isNull(fp2_date) || !regexMatch(toString(fp2_date), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'), toDate(null()), toDate(toString(fp2_date), 'yyyy-MM-dd')),",
+				"          fp3_date = iif(isNull(fp3_date) || !regexMatch(toString(fp3_date), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'), toDate(null()), toDate(toString(fp3_date), 'yyyy-MM-dd')),",
+				"          quali_date = iif(isNull(quali_date) || !regexMatch(toString(quali_date), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'), toDate(null()), toDate(toString(quali_date), 'yyyy-MM-dd')),",
+				"          sprint_date = iif(isNull(sprint_date) || !regexMatch(toString(sprint_date), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'), toDate(null()), toDate(toString(sprint_date), 'yyyy-MM-dd'))) ~> derivedColumn3",
+				"derivedColumn3 derive(time = iif(isNull(time) || !regexMatch(toString(time), '^[0-9]{2}:[0-9]{2}:[0-9]{2}$'), toString(null()), toString(time)),",
+				"          fp1_time = iif(isNull(fp1_time) || !regexMatch(toString(fp1_time), '^[0-9]{2}:[0-9]{2}:[0-9]{2}$'), toString(null()), toString(fp1_time)),",
+				"          fp2_time = iif(isNull(fp2_time) || !regexMatch(toString(fp2_time), '^[0-9]{2}:[0-9]{2}:[0-9]{2}$'), toString(null()), toString(fp2_time)),",
+				"          fp3_time = iif(isNull(fp3_time) || !regexMatch(toString(fp3_time), '^[0-9]{2}:[0-9]{2}:[0-9]{2}$'), toString(null()), toString(fp3_time)),",
+				"          quali_time = iif(isNull(quali_time) || !regexMatch(toString(quali_time), '^[0-9]{2}:[0-9]{2}:[0-9]{2}$'), toString(null()), toString(quali_time)),",
+				"          sprint_time = iif(isNull(sprint_time) || !regexMatch(toString(sprint_time), '^[0-9]{2}:[0-9]{2}:[0-9]{2}$'), toString(null()), toString(sprint_time))) ~> derivedColumn4",
+				"derivedColumn4 filter(!isNull(raceId) && !isNull(date)) ~> filter1",
+				"filter1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          race_id as integer,",
+				"          season_year as integer,",
+				"          round_number as integer,",
+				"          circuit_id as integer,",
+				"          race_name as string,",
+				"          race_date as date,",
+				"          race_time_utc as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          race_id = raceId,",
+				"          season_year = year,",
+				"          round_number = round,",
+				"          circuit_id = circuitId,",
+				"          race_name = name,",
+				"          race_date = date,",
+				"          race_time_utc = time",
+				"     )) ~> sink1"
 			]
 		}
 	}
