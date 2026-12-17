@@ -17,6 +17,10 @@
 			],
 			"sinks": [
 				{
+					"dataset": {
+						"referenceName": "ds_silver_pit_stops",
+						"type": "DatasetReference"
+					},
 					"name": "sink1"
 				}
 			],
@@ -58,11 +62,26 @@
 				"derivedColumn2 derive(duration = toDecimal(milliseconds / 1000.0, 10, 3)) ~> derivedColumn3",
 				"derivedColumn3 aggregate(groupBy(raceId,",
 				"          driverId,",
-				"          stop)) ~> aggregate1",
+				"          stop),",
+				"     each(match(name!='raceId'&&name!='driverId'&&name!='stop'), $$ = first($$))) ~> aggregate1",
 				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     input(",
+				"          race_id as integer,",
+				"          driver_id as integer,",
+				"          stop_number as integer,",
+				"          lap_number as integer,",
+				"          duration_ms as integer,",
+				"          duration_sec as decimal(8,3)",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> sink1"
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
 			]
 		}
 	}
