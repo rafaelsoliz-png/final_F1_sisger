@@ -1,0 +1,65 @@
+{
+	"name": "ds_sql_circuits",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sql_f1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "circuitId",
+				"type": "varchar"
+			},
+			{
+				"name": "circuitRef",
+				"type": "varchar"
+			},
+			{
+				"name": "name",
+				"type": "varchar"
+			},
+			{
+				"name": "location",
+				"type": "varchar"
+			},
+			{
+				"name": "country",
+				"type": "varchar"
+			},
+			{
+				"name": "lat",
+				"type": "varchar"
+			},
+			{
+				"name": "lng",
+				"type": "varchar"
+			},
+			{
+				"name": "alt",
+				"type": "varchar"
+			},
+			{
+				"name": "url",
+				"type": "varchar"
+			},
+			{
+				"name": "_source_file",
+				"type": "varchar"
+			},
+			{
+				"name": "_ingested_at",
+				"type": "datetime2",
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "circuits"
+		}
+	}
+}
